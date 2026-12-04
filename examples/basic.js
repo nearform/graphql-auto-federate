@@ -3,6 +3,7 @@
 const fastify = require('fastify')
 const mercurius = require('mercurius')
 const { mercuriusFederationPlugin } = require('@mercuriusjs/federation')
+const mercuriusGateway = require('@mercuriusjs/gateway')
 
 // const { buildFederatedService } = require('graphql-auto-federate')
 const { buildFederatedService } = require('../')
@@ -35,7 +36,7 @@ async function main() {
   await federatedService.listen({ port: 3001 })
 
   const gateway = fastify()
-  gateway.register(mercurius, {
+  gateway.register(mercuriusGateway, {
     gateway: {
       services: [{ name: 'auto', url: `http://localhost:3001/graphql` }]
     },
