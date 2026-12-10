@@ -4,6 +4,13 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # undici ^8 requires Node >= 22.19 and crashes on require() below that,
+      # breaking Node 20 (see #604, #615). Remove once Node 20 support is
+      # dropped here and in mercurius / @mercuriusjs/gateway.
+      - dependency-name: undici
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:
